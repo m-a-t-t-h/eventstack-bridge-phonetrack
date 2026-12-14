@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Matth\EventStack\Feeds\Android\Gps\Http\Controllers\PositionUpdateController;
+use Matth\EventStack\Bridge\PhoneTrack\Http\Controllers\PositionUpdateController;
 
 
 Route::get(

@@ -109,6 +109,5 @@ class PositionUpdateEvent implements ShouldBroadcast, ShouldQueue
     }
 
     public function handle() {
-        RabbitMqLog::log("YAYAYAYAYAYAYAYAYAYAYAYAYAYAYAY");
     }
 }

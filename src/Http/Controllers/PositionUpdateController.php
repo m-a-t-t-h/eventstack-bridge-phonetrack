@@ -1,4 +1,4 @@
-<?php namespace Matth\EventStack\Feeds\Android\Gps\Http\Controllers;
+<?php namespace Matth\EventStack\Bridge\PhoneTrack\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
