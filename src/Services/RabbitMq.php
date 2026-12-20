@@ -9,16 +9,19 @@ class RabbitMq
     public static function sendPositionUpdate(PositionUpdateEvent $event)
     {
         $event = [
-            "device_guid" => "1", // <-- This isn't supported (yet) other than being mandatory
-            "timestamp"   => $event->timestamp,
-            "lat"         => $event->lat,
-            "lon"         => $event->lon,
-            "alt"         => $event->alt,
-            "spd"         => $event->spd,
-            "hdg"         => $event->hdg,
-            "acc"         => $event->acc,
-            "batt"        => $event->battery,
-            "satellites"  => $event->satellites,
+            "event"   => __CLASS__,
+            "payload" => [
+                "device_guid" => "1", // <-- This isn't supported (yet) other than being mandatory
+                "timestamp"   => $event->dto->timestamp,
+                "lat"         => $event->dto->lat,
+                "lon"         => $event->dto->lon,
+                "alt"         => $event->dto->alt,
+                "spd"         => $event->dto->spd,
+                "brg"         => $event->dto->brg,
+                "acc"         => $event->dto->acc,
+                "batt"        => $event->dto->battery,
+                "satellites"  => $event->dto->satellites,
+            ],
         ];
 
         // ---- Send the event to the configured exchange, by default x-android-gps
@@ -27,7 +30,7 @@ class RabbitMq
 
         // ---- Also send to the broadcast log if APP_DEBUG is enabled
         //
-        if (config("APP_DEBUG")) {
+        if (env("APP_DEBUG")) {
             RabbitMqLog::json(guid: PhoneTrackGuids::POSITION_UPDATE, array: $event);
         }
     }

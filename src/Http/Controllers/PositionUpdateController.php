@@ -2,11 +2,25 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Matth\EventStack\Services\Common\RabbitMqLog;
 use Matth\EventStack\Bridge\PhoneTrack\Events\PositionUpdateEvent;
+use Matth\EventStack\Bridge\PhoneTrack\DTOs\PhoneTrack\DevicePositionUpdateDTO;
 
 class PositionUpdateController
 {
     public static function update(Request $request)
+    {
+        try {
+            self::doUpdate($request);
+        }
+        catch (\Throwable $e) {
+            RabbitMqLog::text(-1, "PositionUpdateController: update failed: " . $e->getMessage());
+
+            \Log::error($e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine());
+        }
+    }
+
+    protected static function doUpdate(Request $request)
     {
         $validator = Validator::make($request->query(), [
             "timestamp" => ["required", "integer"],
@@ -22,22 +36,16 @@ class PositionUpdateController
         ]);
 
         if ($validator->fails()) {
+            RabbitMqLog::text(-1, "PositionUpdateController: validation failed: " . $validator->errors());
             \Log::error(__CLASS__ . " validation failed: " . $validator->errors());
-
             return response()->json(["error" => "validation failed"], 412);
         }
 
         if ($validated = $validator->validate()) {
-            $event = new PositionUpdateEvent()
-                ->forDeviceGuid($validated["deviceid"])
-                ->withTimestamp($validated["timestamp"])
-                ->withLatLong($validated["lat"], $validated["lon"])
-                ->withSpeed($validated["spd"])
-                ->withBearing($validated["brg"])
-                ->withAlt($validated["alt"])
-                ->withBattery($validated["batt"])
-                ->withAcceleration($validated["acc"])
-                ->withSatellites($validated["sat"]);
+
+            $dto = new DevicePositionUpdateDTO();
+            $dto->fromRequest($validated);
+            $event = new PositionUpdateEvent($dto);
 
             // ---- Broadcast the internal event
             //
@@ -48,6 +56,7 @@ class PositionUpdateController
             return response()->json(['msg' => 'ok']);
         }
 
+        RabbitMqLog::text(-1, "PositionUpdateController: unknown error");
         return response()->json(["error" => "unknown error"], 500);
     }
 }
