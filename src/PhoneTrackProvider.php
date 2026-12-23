@@ -10,7 +10,7 @@ use Matth\EventStack\Bridge\PhoneTrack\Events\PositionUpdateEvent;
  */
 class PhoneTrackProvider extends ServiceProvider
 {
-    use \Matth\EventStack\Services\Common\UsesRabbitMq;
+    use UsesRabbitMq;
 
     public function register(): void
     {
@@ -28,7 +28,7 @@ class PhoneTrackProvider extends ServiceProvider
          * Listen for the internal PositionUpdateEvent broadcast by the update controller
          */
         Event::listen(PositionUpdateEvent::class, function (PositionUpdateEvent $event) {
-            // RabbitMq::sendPositionUpdate($event);
+            RabbitMq::sendPositionUpdate($event);
         });
     }
 }
