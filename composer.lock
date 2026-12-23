@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ef53d85394956b8f20d80f2144e26221",
+    "content-hash": "abc2dfc7b3ce3ae05c403e18c85c3b48",
     "packages": [
         {
             "name": "comlaude/laravel-amqp",
@@ -140,25 +140,51 @@
         },
         {
             "name": "m-a-t-t-h/eventstack-common",
-            "version": "v0.1.2.x-dev",
+            "version": "0.1.3",
             "source": {
                 "type": "git",
                 "url": "git@github.com:m-a-t-t-h/eventstack-common.git",
-                "reference": "9e4d4a49068107b49e239bac34761e99aa96f89f"
+                "reference": "fedf0f9a362fe3cb56b83a511a86d6dd1cdb6820"
             },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Matth\\EventStack\\": "./src"
+            "require": {
+                "comlaude/laravel-amqp": "^2.3.1",
+                "ext-pcntl": "*",
+                "ext-posix": "*",
+                "php": "^8.5",
+                "vlucas/phpdotenv": "^5.8.1"
+            },
+            "require-dev": {
+                "laravel/laravel": "^13.11"
+            },
+            "type": "project",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Matth\\EventStack\\Common\\EventStackCommonProvider"
+                    ]
                 }
             },
+            "autoload": {
+                "psr-4": {
+                    "Matth\\EventStack\\Common\\": "./src"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
             "authors": [
                 {
                     "name": "Matt Hoskison",
-                    "email": "matt@hoskison.uk"
+                    "email": "matt@hoskison.co.uk",
+                    "homepage": "https://matt.hoskison.co.uk",
+                    "role": "Developer, Maintainer, Chief Distributed Brainwave"
                 }
             ],
-            "time": "2026-12-17T10:25:27+00:00"
+            "description": "EventStack Common",
+            "keywords": [
+                "eventstack"
+            ],
+            "time": "2026-12-23T19:03:48+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -394,12 +420,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpseclib/phpseclib.git",
-                "reference": "5499752aae928525eccbe83bc6b51be3bab1be1f"
+                "reference": "301477b5f64b80c6eede25d8aee5d9ac708be0d8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/5499752aae928525eccbe83bc6b51be3bab1be1f",
-                "reference": "5499752aae928525eccbe83bc6b51be3bab1be1f",
+                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/301477b5f64b80c6eede25d8aee5d9ac708be0d8",
+                "reference": "301477b5f64b80c6eede25d8aee5d9ac708be0d8",
                 "shasum": ""
             },
             "require": {
@@ -503,8 +529,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-23T18:41:40+00:00",
-            "published-time": "2026-12-23T18:41:47+00:00"
+            "time": "2026-12-23T18:56:22+00:00",
+            "published-time": "2026-12-23T18:56:28+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -3113,12 +3139,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "2fc42419f0ef08c21beb94f6019827649cc3ffe4"
+                "reference": "4eb379f3615dcba8bb138d9c9c50bfb6a35c16f3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/2fc42419f0ef08c21beb94f6019827649cc3ffe4",
-                "reference": "2fc42419f0ef08c21beb94f6019827649cc3ffe4",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/4eb379f3615dcba8bb138d9c9c50bfb6a35c16f3",
+                "reference": "4eb379f3615dcba8bb138d9c9c50bfb6a35c16f3",
                 "shasum": ""
             },
             "require": {
@@ -3208,8 +3234,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-23T09:09:55+00:00",
-            "published-time": "2026-12-23T09:10:01+00:00"
+            "time": "2026-12-23T19:01:03+00:00",
+            "published-time": "2026-12-23T19:01:08+00:00"
         },
         {
             "name": "nette/schema",
