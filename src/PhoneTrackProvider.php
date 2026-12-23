@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
-use Matth\EventStack\Services\Common\UsesRabbitMq;
+use Matth\EventStack\Common\Services\UsesRabbitMq;
 use Matth\EventStack\Bridge\PhoneTrack\Events\PositionUpdateEvent;
 
 /**
@@ -10,7 +10,7 @@ use Matth\EventStack\Bridge\PhoneTrack\Events\PositionUpdateEvent;
  */
 class PhoneTrackProvider extends ServiceProvider
 {
-    use UsesRabbitMq;
+    use \Matth\EventStack\Services\Common\UsesRabbitMq;
 
     public function register(): void
     {
