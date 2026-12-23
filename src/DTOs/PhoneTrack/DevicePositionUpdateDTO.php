@@ -1,5 +1,9 @@
 <?php namespace Matth\EventStack\Bridge\PhoneTrack\DTOs\PhoneTrack;
 
+/**
+ * @todo Move under src/DTOs to then remove DTOs\PhoneTrack from the namespace, since it's already specified
+ */
+
 class DevicePositionUpdateDTO
 {
     public string $device_guid;
